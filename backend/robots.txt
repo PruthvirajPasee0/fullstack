@@ -1,0 +1,37 @@
+# ---------------------
+# Allow AI Crawlers
+# ---------------------
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: AnthropicAI
+Allow: /
+
+# ---------------------
+# Allow All Major Search Engines
+# ---------------------
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /cgi-bin/
+Disallow: /trackback/
+Disallow: /feed/
+Disallow: /comments/
+Disallow: /search
+Disallow: /author/
+Allow: /wp-admin/admin-ajax.php

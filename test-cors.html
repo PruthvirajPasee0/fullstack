@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORS Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>CORS Configuration Test</h1>
+    <p>This page tests the CORS configuration of your backend API.</p>
+    
+    <div>
+        <button onclick="testHealthEndpoint()">Test Health Endpoint</button>
+        <button onclick="testCityEndpoint()">Test City Endpoint</button>
+        <button onclick="testVendorEndpoint()">Test Vendor Endpoint</button>
+        <button onclick="testAllEndpoints()">Test All Endpoints</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        
+        function displayResult(title, success, message, data = null) {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${success ? 'success' : 'error'}`;
+            
+            let html = `<h3>${title}</h3><p>${message}</p>`;
+            if (data) {
+                html += `<pre>${JSON.stringify(data, null, 2).substring(0, 500)}...</pre>`;
+            }
+            
+            resultDiv.innerHTML = html;
+            resultsDiv.insertBefore(resultDiv, resultsDiv.firstChild);
+        }
+        
+        async function testHealthEndpoint() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                displayResult('Health Endpoint', true, '✓ Health endpoint is working!', data);
+            } catch (error) {
+                displayResult('Health Endpoint', false, `✗ Error: ${error.message}`, null);
+            }
+        }
+        
+        async function testCityEndpoint() {
+            try {
+                const response = await fetch(`${API_BASE}/api/city/get-city`);
+                const data = await response.json();
+                displayResult('City Endpoint', true, `✓ City endpoint is working! Retrieved ${data.results?.length || 0} cities.`, { total: data.results?.length });
+            } catch (error) {
+                displayResult('City Endpoint', false, `✗ Error: ${error.message}`, null);
+            }
+        }
+        
+        async function testVendorEndpoint() {
+            try {
+                const response = await fetch(`${API_BASE}/api/vendor/get-vendors`);
+                const data = await response.json();
+                displayResult('Vendor Endpoint', true, `✓ Vendor endpoint is working! Retrieved ${data.results?.length || 0} vendors.`, { total: data.results?.length });
+            } catch (error) {
+                displayResult('Vendor Endpoint', false, `✗ Error: ${error.message}`, null);
+            }
+        }
+        
+        async function testAllEndpoints() {
+            document.getElementById('results').innerHTML = '<p>Testing all endpoints...</p>';
+            await testHealthEndpoint();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testCityEndpoint();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            await testVendorEndpoint();
+        }
+        
+        // Auto-run tests on load
+        window.addEventListener('load', () => {
+            console.log('Page loaded. Click the buttons to test CORS.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.sectionTitle {
+  &__title {
+  }
+
+  &__text {}
+
+  &.-md {
+    .sectionTitle {
+      &__title {
+        font-size: var(--text-24);
+
+        @include media-below(md) {
+          font-size: var(--text-20);
+        }
+      }
+    }
+  }
+
+  &.-lg {
+    .sectionTitle {
+      &__title {
+        font-size: var(--text-40);
+      }
+    }
+  }
+}
